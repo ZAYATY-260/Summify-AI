@@ -34,7 +34,7 @@ It supports **local storage memory**, and **smooth animations** with **AOS**.
 
 
 ### mobile Screen
-![Chat](public/screenshots/mobile%20screen.png.png)
+![Chat](public/screenshots/mobilescreen.png)
 
 ---
 
