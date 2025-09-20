@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📌 Summify
+Summify is a lightweight **AI-powered chat app** built with **Next.js + TypeScript + Tailwind CSS**.  
+It supports **local storage memory**, and **smooth animations** with **AOS**.  
 
-## Getting Started
 
-First, run the development server:
+### 🏠 Homepage
+![Homepage](public/screenshots/home.png)
+
+
+
+## 🚀 Features
+- 💬 **AI Chat** – Ask questions and get responses from an AI API.  
+- 💾 **Local Storage Memory** – Messages are saved in the browser (clear anytime).  
+- 🎨 **Modern UI** – Built with TailwindCSS + Lucide icons.  
+- ✨ **Smooth Animations** – AOS-powered chat bubble animations.  
+- 📋 **Copy Replies** – Copy AI answers with one click.  
+- 🗑 **Clear Chat** – Wipe memory with a button.  
+
+---
+
+## 🛠️ Tech Stack
+- [Next.js 14](https://nextjs.org/)  
+- [TypeScript](https://www.typescriptlang.org/)  
+- [Tailwind CSS](https://tailwindcss.com/)  
+- [Lucide Icons](https://lucide.dev/)  
+- [AOS (Animate on Scroll)](https://michalsnik.github.io/aos/)  
+
+---
+
+### 💬 Chat Screen
+![Chat](public/screenshots/chat1.png)
+![Chat](public/screenshots/chat2.png)
+![Chat](public/screenshots/chat3.png)
+
+
+### mobile Screen
+![Chat](public/screenshots/mobile%20screen.png.png)
+
+---
+
+## 📦 Installation
+
+Clone the repo and install dependencies:
 
 ```bash
+git clone https://github.com/your-username/summify.git
+cd summify
+npm install
+Run the dev server:
+
+bash
+Copy code
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Build for production:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+bash
+Copy code
+npm run build
+npm start
+⚙️ Setup
+Create an API route in pages/api/chat.ts (or app/api/chat/route.ts if using App Router).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Inside, call your preferred AI provider (e.g., OpenAI, Gemini, etc.). Example:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+ts
+Copy code
+// /api/chat.ts
+import { NextApiRequest, NextApiResponse } from "next";
 
-## Learn More
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  const { message } = req.body;
 
-To learn more about Next.js, take a look at the following resources:
+  // Call your AI API here
+  const reply = `Echo: ${message}`; // Replace with actual API call
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+  res.status(200).json({ reply });
+}
+Add your API key(s) to .env.local:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+ini
+Copy code
+OPENAI_API_KEY=your_api_key_here
+🎬 Preview
+Sidebar with chat sessions.
 
-## Deploy on Vercel
+AI + User chat bubbles with animations.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Persistent local storage.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+📸 Screenshots
+👉 (Add your app screenshots here – homepage, chat screen, sidebar, etc.)
+
+🤝 Contributing
+Pull requests are welcome. For major changes, please open an issue first to discuss what you’d like to change.
+
+📜 License
+This project is licensed under the MIT License.

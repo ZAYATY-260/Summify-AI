@@ -1,4 +1,20 @@
 @import "tailwindcss";
+/* Chrome, Safari, Edge */
+*::-webkit-scrollbar {
+  width: 6px;   /* vertical scrollbar thinner */
+  height: 4px;  /* horizontal scrollbar thinner */
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: 6px; /* keep rounded edges proportional */
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin; /* already thin, but Firefox doesn't allow exact pixel size */
+  scrollbar-color: rgba(100,100,100,0.4) transparent;
+}
+
 
 :root {
   --background: #ffffff;
